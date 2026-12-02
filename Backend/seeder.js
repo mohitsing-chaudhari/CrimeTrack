@@ -19,13 +19,33 @@ const regularDesignations = [
 ];
 
 const policeStations = [
-  "Chandrapur City Police Station", "Ramnagar Police Station", "City Kotwali Police Station",
-  "Bazar Peth Police Station", "Ballarpur Police Station", "Ghugus Police Station",
-  "Bhadrawati Police Station", "Warora Police Station", "Rajura Police Station",
-  "Mul Police Station", "Nagbhid Police Station", "Sindewahi Police Station",
-  "Sawli Police Station", "Pombhurna Police Station", "Jiwati Police Station",
-  "Gondpipri Police Station", "Korpana Police Station", "Chimur Police Station",
-  "Bhisi Police Station", "MIDC Chandrapur Police Station"
+  { name: "Shivajinagar Police Station", city: "Shivajinagar", district: "Pune", location: { lat: 18.5362, lng: 73.8478, address: "FC Road, Shivajinagar, Pune, Maharashtra 411005" } },
+  { name: "Deccan Gymkhana Police Station", city: "Deccan Gymkhana", district: "Pune", location: { lat: 18.5139, lng: 73.8405, address: "Prabhat Road, Deccan Gymkhana, Pune, Maharashtra 411004" } },
+  { name: "Vishrambaug Police Station", city: "Sadashiv Peth", district: "Pune", location: { lat: 18.5144, lng: 73.8542, address: "Sadashiv Peth, Pune, Maharashtra 411030" } },
+  { name: "Swargate Police Station", city: "Swargate", district: "Pune", location: { lat: 18.5008, lng: 73.8592, address: "Near Swargate ST Stand, Pune, Maharashtra 411002" } },
+  { name: "Kothrud Police Station", city: "Kothrud", district: "Pune", location: { lat: 18.5125, lng: 73.8090, address: "Paud Road, Near Vanaz, Kothrud, Pune, Maharashtra 411029" } },
+  { name: "Warje Malwadi Police Station", city: "Warje", district: "Pune", location: { lat: 18.4842, lng: 73.8155, address: "Warje Malwadi, Pune, Maharashtra 411058" } },
+  { name: "Sinhagad Road Police Station", city: "Sinhagad Road", district: "Pune", location: { lat: 18.4805, lng: 73.8321, address: "Vadgaon Budruk, Sinhagad Road, Pune, Maharashtra 411041" } },
+  { name: "Khadak Police Station", city: "Shukrawar Peth", district: "Pune", location: { lat: 18.5125, lng: 73.8540, address: "Shukrawar Peth, Pune, Maharashtra 411002" } },
+  { name: "Faraskhana Police Station", city: "Budhwar Peth", district: "Pune", location: { lat: 18.5164, lng: 73.8558, address: "Budhwar Peth, Pune, Maharashtra 411002" } },
+  { name: "Samarth Police Station", city: "Rasta Peth", district: "Pune", location: { lat: 18.5203, lng: 73.8697, address: "Rasta Peth, Pune, Maharashtra 411011" } },
+  { name: "Chatushrungi Police Station", city: "Gokhalenagar", district: "Pune", location: { lat: 18.5461, lng: 73.8258, address: "Senapati Bapat Road, Gokhalenagar, Pune, Maharashtra 411016" } },
+  { name: "Bund Garden Police Station", city: "Sangamwadi", district: "Pune", location: { lat: 18.5239, lng: 73.8703, address: "Bund Garden Road, Sangamwadi, Pune, Maharashtra 411001" } },
+  { name: "Koregaon Park Police Station", city: "Koregaon Park", district: "Pune", location: { lat: 18.5358, lng: 73.8953, address: "Lane No. 4A, Koregaon Park, Pune, Maharashtra 411001" } },
+  { name: "Lashkar Police Station", city: "Camp", district: "Pune", location: { lat: 18.5133, lng: 73.8806, address: "MG Road, Camp, Pune, Maharashtra 411001" } },
+  { name: "Vimantal Police Station", city: "Viman Nagar", district: "Pune", location: { lat: 18.5612, lng: 73.9163, address: "Viman Nagar, Airport Road, Pune, Maharashtra 411014" } },
+  { name: "Yerwada Police Station", city: "Yerwada", district: "Pune", location: { lat: 18.5528, lng: 73.8958, address: "Nagar Road, Yerwada, Pune, Maharashtra 411006" } },
+  { name: "Hadapsar Police Station", city: "Hadapsar", district: "Pune", location: { lat: 18.5020, lng: 73.9290, address: "Solapur Road, Gadital, Hadapsar, Pune, Maharashtra 411028" } },
+  { name: "Kondhwa Police Station", city: "Kondhwa", district: "Pune", location: { lat: 18.4735, lng: 73.8856, address: "Kondhwa Khurd, Pune, Maharashtra 411048" } },
+  { name: "Wanowrie Police Station", city: "Wanowrie", district: "Pune", location: { lat: 18.4975, lng: 73.8932, address: "Wanowrie, Pune, Maharashtra 411040" } },
+  { name: "Bibwewadi Police Station", city: "Bibwewadi", district: "Pune", location: { lat: 18.4652, lng: 73.8631, address: "Bibwewadi, Pune, Maharashtra 411037" } },
+  { name: "Sahakarnagar Police Station", city: "Sahakarnagar", district: "Pune", location: { lat: 18.4768, lng: 73.8555, address: "Sahakarnagar, Pune, Maharashtra 411009" } },
+  { name: "Bharati Vidyapeeth Police Station", city: "Katraj", district: "Pune", location: { lat: 18.4570, lng: 73.8551, address: "Dhankawadi / Katraj, Pune, Maharashtra 411043" } },
+  { name: "Mundhwa Police Station", city: "Mundhwa", district: "Pune", location: { lat: 18.5342, lng: 73.9228, address: "Mundhwa, Pune, Maharashtra 411036" } },
+  { name: "Kharadi Police Station", city: "Kharadi", district: "Pune", location: { lat: 18.5499, lng: 73.9521, address: "Kharadi, Pune, Maharashtra 411014" } },
+  { name: "Baner Police Station", city: "Baner", district: "Pune", location: { lat: 18.5687, lng: 73.7749, address: "Baner Road, Baner, Pune, Maharashtra 411045" } },
+  { name: "Wakad Police Station", city: "Wakad", district: "Pune", location: { lat: 18.6073, lng: 73.7653, address: "Datta Mandir Road, Wakad, Pune, Maharashtra 411057" } },
+  { name: "Hinjewadi Police Station", city: "Hinjewadi", district: "Pune", location: { lat: 18.5945, lng: 73.7380, address: "Rajiv Gandhi Infotech Park Phase 1, Hinjewadi, Pune, Maharashtra 411057" } }
 ];
 
 const ipcSections = [
@@ -52,7 +72,7 @@ const importData = async () => {
     await LegalSection.deleteMany();
 
     // Prepare Data
-    const stations = policeStations.map(name => ({ name }));
+    const stations = policeStations;
     
     const designations = [
       ...seniorDesignations.map(title => ({ title, roleType: 'senior' })),

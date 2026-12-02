@@ -1927,10 +1927,12 @@ const Home = () => {
             {/* Right: Police Logo */}
             <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="md:w-1/4 flex justify-center order-3">
               <div className="bg-gray-900/40 backdrop-blur-xl border border-gray-700/30 p-6 rounded-[2rem] shadow-2xl w-full max-w-[280px] text-center hover:scale-105 transition-transform duration-500">
-                <div className="flex justify-center mb-4 h-40 relative">
-                    <img src="/Chandrapur_Police.png" alt="Police" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-50 w-50 object-contain drop-shadow-2xl" />
+                <div className="flex justify-center mb-4 h-40 items-center">
+                    <div className="bg-white/95 p-3 rounded-2xl shadow-2xl h-36 w-36 flex items-center justify-center">
+                        <img src="/Pune_Police.png" alt="Pune Police" className="h-full w-full object-contain drop-shadow-md" />
+                    </div>
                 </div>
-                <p className="text-white text-lg font-bold tracking-wide">Maharashtra Police</p>
+                <p className="text-white text-lg font-bold tracking-wide">Pune Police • Maharashtra</p>
                 <div className="mt-4 text-xs text-gray-400 font-mono border-t border-gray-600/50 pt-2">Protect & Serve</div>
               </div>
             </motion.div>

@@ -5777,7 +5777,7 @@ const generatePDF = async (notice, userInfoToken) => {
     doc.rect(5, 5, 200, 38);
 
     const crimeTrackLogo = await getBase64ImageFromURL("/CrimeTrack.png");
-    const policeLogo = await getBase64ImageFromURL("/Chandrapur_Police.png");
+    const policeLogo = await getBase64ImageFromURL("/Pune_Police.png");
     if (crimeTrackLogo) doc.addImage(crimeTrackLogo, "PNG", 12, 9, 30, 30);
     if (policeLogo) doc.addImage(policeLogo, "PNG", 168, 9, 30, 30);
 
@@ -5823,7 +5823,7 @@ const generatePDF = async (notice, userInfoToken) => {
             doc.text(`Aadhaar No: ${fullReceiver.aadhar}`, 20, yPos);
             yPos += lineHeight;
         }
-        doc.text("Chandrapur District", 20, yPos);
+        doc.text("Pune District", 20, yPos);
     } 
     else if (receiver.type === 'officer') {
         const name = fullReceiver.firstName ? `${fullReceiver.firstName} ${fullReceiver.lastName}` : receiver.targetName;
@@ -5834,12 +5834,12 @@ const generatePDF = async (notice, userInfoToken) => {
         yPos += lineHeight;
         doc.text(`${title} ${name}`.trim(), 20, yPos);
         yPos += lineHeight;
-        doc.text(`${station}, Chandrapur`, 20, yPos);
+        doc.text(`${station}, Pune`, 20, yPos);
     } 
     else {
         doc.text("The Station House Officer,", 20, yPos);
         yPos += lineHeight;
-        doc.text(`${receiver.targetName}, Chandrapur`, 20, yPos);
+        doc.text(`${receiver.targetName}, Pune`, 20, yPos);
     }
 
     yPos += 12;
@@ -5909,9 +5909,9 @@ const generatePDF = async (notice, userInfoToken) => {
     doc.text(sender.designation || "Officer", footerX + 20, yPos, { align: "center" });
     yPos += 5;
     if (isSeniorOfficer(sender.designation)) {
-        doc.text("Chandrapur District", footerX + 20, yPos, { align: "center" });
+        doc.text("Pune District", footerX + 20, yPos, { align: "center" });
     } else {
-        doc.text(`${sender.station}, Chandrapur`, footerX + 20, yPos, { align: "center" });
+        doc.text(`${sender.station}, Pune`, footerX + 20, yPos, { align: "center" });
     }
 
     const pageHeight = doc.internal.pageSize.height;

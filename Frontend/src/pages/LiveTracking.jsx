@@ -565,7 +565,7 @@ const LiveTracking = () => {
         </div>
       ) : (
         <MapContainer 
-            center={citizenLocation ? [citizenLocation.lat, citizenLocation.lng] : [20.5937, 78.9629]} 
+            center={citizenLocation ? [citizenLocation.lat, citizenLocation.lng] : [18.5204, 73.8567]}  
             zoom={15} 
             scrollWheelZoom={true} 
             className="h-full w-full z-0"

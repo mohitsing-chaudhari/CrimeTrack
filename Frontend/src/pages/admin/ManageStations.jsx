@@ -619,13 +619,13 @@ const ManageStations = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   
-  // Default Location: Chandrapur Center
-  const defaultCenter = { lat: 19.9615, lng: 79.2961 };
+  // Default Location: Pune Center
+  const defaultCenter = { lat: 18.5204, lng: 73.8567 };
 
   const [form, setForm] = useState({ 
       name: "", 
       city: "", 
-      district: "Chandrapur",
+      district: "Pune",
       location: { lat: defaultCenter.lat, lng: defaultCenter.lng, address: "" } 
   });
 
@@ -722,7 +722,7 @@ const ManageStations = () => {
     try {
         await axios.post(`${BASE_URL}/api/metadata/stations`, form, { headers: { Authorization: `Bearer ${userInfo.token}` } });
         toast.success("Station Added Successfully!");
-        setForm({ name: "", city: "", district: "Chandrapur", location: { lat: defaultCenter.lat, lng: defaultCenter.lng } });
+        setForm({ name: "", city: "", district: "Pune", location: { lat: defaultCenter.lat, lng: defaultCenter.lng } });
         setSearchQuery("");
         fetchData();
     } catch (err) { 
@@ -771,7 +771,7 @@ const ManageStations = () => {
                     <input 
                         value={form.name} 
                         onChange={(e) => setForm({...form, name: e.target.value})} 
-                        placeholder="e.g. Ramnagar Police Station" 
+                        placeholder="e.g. Shivajinagar Police Station" 
                         className="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-sm text-white outline-none focus:border-cyan-500 focus:bg-black/50 transition-all placeholder-gray-600" 
                     />
                 </div>
@@ -780,7 +780,7 @@ const ManageStations = () => {
                     <input 
                         value={form.city} 
                         onChange={(e) => setForm({...form, city: e.target.value})} 
-                        placeholder="e.g. Chandrapur City" 
+                        placeholder="e.g. Pune City" 
                         className="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-sm text-white outline-none focus:border-cyan-500 focus:bg-black/50 transition-all placeholder-gray-600" 
                     />
                 </div>

@@ -2,7 +2,7 @@
 
 // const stationSchema = mongoose.Schema({
 //   name: { type: String, required: true, unique: true },
-//   district: { type: String, default: "Chandrapur" }, 
+//   district: { type: String, default: "Pune" }, 
 //   city: { type: String },
 //   // ✅ NEW: Location Field (GeoJSON format is standard for maps)
 //   location: {
@@ -29,7 +29,7 @@ const mongoose = require('mongoose');
 
 const stationSchema = mongoose.Schema({
   name: { type: String, required: true, unique: true },
-  district: { type: String, default: "Chandrapur" }, 
+  district: { type: String, default: "Pune" }, 
   city: { type: String },
   // ✅ Location Field (GeoJSON style lat/lng)
   location: {

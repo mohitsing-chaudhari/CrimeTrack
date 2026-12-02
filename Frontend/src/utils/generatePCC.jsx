@@ -1107,7 +1107,7 @@ export const downloadPCCCertificate = async (app) => {
 
         // WATERMARK (Background Logo)
         try {
-            const policeLogo = await getBase64ImageFromURL("/Chandrapur_Police.png");
+            const policeLogo = await getBase64ImageFromURL("/Pune_Police.png");
             if (policeLogo) {
                 doc.setGState(new doc.GState({ opacity: 0.05 })); // Very light
                 doc.addImage(policeLogo, "PNG", pageWidth / 2 - 150, pageHeight / 2 - 150, 300, 300);
@@ -1119,7 +1119,7 @@ export const downloadPCCCertificate = async (app) => {
         let y = 50;
         try {
             const crimeTrackLogo = await getBase64ImageFromURL("/CrimeTrack.png");
-            const policeLogo = await getBase64ImageFromURL("/Chandrapur_Police.png");
+            const policeLogo = await getBase64ImageFromURL("/Pune_Police.png");
             if (crimeTrackLogo) doc.addImage(crimeTrackLogo, "PNG", 45, y - 15, 50, 50);
             if (policeLogo) doc.addImage(policeLogo, "PNG", pageWidth - 95, y - 15, 50, 50);
         } catch (e) {}

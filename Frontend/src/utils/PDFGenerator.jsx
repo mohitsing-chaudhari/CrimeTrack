@@ -42,7 +42,7 @@ const addHeader = async (doc, title, station) => {
 
     try {
         const crimeTrackLogo = await getBase64ImageFromURL("/CrimeTrack.png");
-        const policeLogo = await getBase64ImageFromURL("/Chandrapur_Police.png");
+        const policeLogo = await getBase64ImageFromURL("/Pune_Police.png");
         if (crimeTrackLogo) doc.addImage(crimeTrackLogo, "PNG", 12, 10, 20, 20);
         if (policeLogo) doc.addImage(policeLogo, "PNG", width - 32, 10, 20, 20);
     } catch (e) { console.error("Logo Error", e); }
@@ -105,7 +105,7 @@ const addSignature = async (doc, y, officerName, designation) => {
     doc.setFontSize(10);
     doc.text(designation || "Investigating Officer", pageWidth - 20, y, { align: "right" });
     y += 5;
-    doc.text("Chandrapur, Maharashtra", pageWidth - 20, y, { align: "right" });
+    doc.text("Pune, Maharashtra", pageWidth - 20, y, { align: "right" });
     
     // Footer Timestamp
     doc.setFontSize(8);
@@ -236,7 +236,7 @@ export const generateOfficialRecord = async (data) => {
     doc.setFont("times", "bold");
     doc.text("1. District", 20, y + 6); doc.text("P.S.", 60, y + 6); doc.text("Year", 100, y + 6); doc.text("No.", 130, y + 6); doc.text("Date", 170, y + 6);
     doc.setFont("times", "normal");
-    doc.text(rec.district || "Chandrapur", 20, y + 13); doc.text(rec.policeStation || data.selectedStation, 60, y + 13); doc.text(String(rec.year || new Date().getFullYear()), 100, y + 13); doc.text(rec.recordNumber || "Pending", 130, y + 13); doc.text(new Date().toLocaleDateString(), 170, y + 13);
+    doc.text(rec.district || "Pune", 20, y + 13); doc.text(rec.policeStation || data.selectedStation, 60, y + 13); doc.text(String(rec.year || new Date().getFullYear()), 100, y + 13); doc.text(rec.recordNumber || "Pending", 130, y + 13); doc.text(new Date().toLocaleDateString(), 170, y + 13);
 
     y += 25;
 
@@ -324,7 +324,7 @@ export const generateFinalReport = async (data) => {
     doc.setFont("times", "normal");
     doc.text(rec.recordNumber || "Pending", 45, y + 8);
     doc.text(rec.recordDate ? new Date(rec.recordDate).toLocaleDateString() : "--", 100, y + 8);
-    doc.text(rec.district || "Chandrapur", 155, y + 8);
+    doc.text(rec.district || "Pune", 155, y + 8);
 
     y += 18;
 

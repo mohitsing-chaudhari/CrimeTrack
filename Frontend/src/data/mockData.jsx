@@ -147,36 +147,43 @@ export const ipcSections = [
   "IPC 509 – Insulting Modesty of Woman"
 ];
 
-// ================= CHANDRAPUR DISTRICT POLICE STATIONS =================
+// ================= PUNE POLICE STATIONS =================
 export const policeStations = [
-  "Chandrapur City Police Station",
-  "Ramnagar Police Station",
-  "City Kotwali Police Station",
-  "Bazar Peth Police Station",
-  "Ballarpur Police Station",
-  "Ghugus Police Station",
-  "Bhadrawati Police Station",
-  "Warora Police Station",
-  "Rajura Police Station",
-  "Mul Police Station",
-  "Nagbhid Police Station",
-  "Sindewahi Police Station",
-  "Sawli Police Station",
-  "Pombhurna Police Station",
-  "Jiwati Police Station",
-  "Gondpipri Police Station",
-  "Korpana Police Station",
-  "Chimur Police Station",
-  "Bhisi Police Station",
-  "MIDC Chandrapur Police Station"
+  "Shivajinagar Police Station",
+  "Deccan Gymkhana Police Station",
+  "Vishrambaug Police Station",
+  "Swargate Police Station",
+  "Kothrud Police Station",
+  "Warje Malwadi Police Station",
+  "Sinhagad Road Police Station",
+  "Khadak Police Station",
+  "Faraskhana Police Station",
+  "Samarth Police Station",
+  "Chatushrungi Police Station",
+  "Bund Garden Police Station",
+  "Koregaon Park Police Station",
+  "Lashkar Police Station",
+  "Vimantal Police Station",
+  "Yerwada Police Station",
+  "Hadapsar Police Station",
+  "Kondhwa Police Station",
+  "Wanowrie Police Station",
+  "Bibwewadi Police Station",
+  "Sahakarnagar Police Station",
+  "Bharati Vidyapeeth Police Station",
+  "Mundhwa Police Station",
+  "Kharadi Police Station",
+  "Baner Police Station",
+  "Wakad Police Station",
+  "Hinjewadi Police Station"
 ];
 
 // ================= MOCK OFFICERS =================
 export const mockOfficers = [
-  { id: 1, name: "Inspector Vijay Patil", designation: "Inspector", station: "Ramnagar Police Station" },
-  { id: 2, name: "SI Anil Deshmukh", designation: "Sub-Inspector (SI)", station: "City Kotwali Police Station" },
-  { id: 3, name: "ASI Rahul Shinde", designation: "Assistant Sub-Inspector (ASI)", station: "Ballarpur Police Station" },
-  { id: 4, name: "Constable Suresh Pawar", designation: "Constable", station: "Ghugus Police Station" }
+  { id: 1, name: "Inspector Vijay Patil", designation: "Inspector", station: "Shivajinagar Police Station" },
+  { id: 2, name: "SI Anil Deshmukh", designation: "Sub-Inspector (SI)", station: "Deccan Gymkhana Police Station" },
+  { id: 3, name: "ASI Rahul Shinde", designation: "Assistant Sub-Inspector (ASI)", station: "Kothrud Police Station" },
+  { id: 4, name: "Constable Suresh Pawar", designation: "Constable", station: "Hadapsar Police Station" }
 ];
 
 

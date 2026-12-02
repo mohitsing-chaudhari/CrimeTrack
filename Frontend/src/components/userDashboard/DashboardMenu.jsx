@@ -2823,11 +2823,11 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
             </div>
 
             {/* 3. Logo (Right) */}
-            <div className="order-first md:order-last p-2 bg-white/5 rounded-xl border border-white/10 shadow-lg backdrop-blur-sm">
+            <div className="order-first md:order-last p-2 bg-white/95 rounded-xl border border-white/20 shadow-lg backdrop-blur-sm">
                 <img 
-                    src="/Chandrapur_Police.png" 
-                    alt="Logo" 
-                    className="h-16 w-auto md:h-24 object-contain drop-shadow-2xl" 
+                    src="/Pune_Police.png" 
+                    alt="Pune Police Logo" 
+                    className="h-16 w-auto md:h-24 object-contain drop-shadow-md" 
                 />
             </div>
 

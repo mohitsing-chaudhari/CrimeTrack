@@ -17,6 +17,21 @@ const {
 const generateToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 
+const isDummyOtpEnabled = () => process.env.USE_DUMMY_OTP === 'true';
+const getDummyOtpCode = () => process.env.DUMMY_OTP_CODE || '123456';
+
+/**
+ * Verifies an OTP against the dummy OTP (when enabled) or stored Otp records.
+ */
+const verifyOtpCode = async (email, otp) => {
+  if (!otp) return false;
+  if (isDummyOtpEnabled() && String(otp).trim() === getDummyOtpCode()) {
+    return true;
+  }
+  const otpRecord = await Otp.findOne({ email, otp });
+  return Boolean(otpRecord);
+};
+
 /* =======================
     🔐 SEND OTP
 ======================= */
@@ -35,9 +50,16 @@ const sendOtp = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    const otpCode = isDummyOtpEnabled()
+      ? getDummyOtpCode()
+      : Math.floor(100000 + Math.random() * 900000).toString();
     await Otp.deleteMany({ email });
     await Otp.create({ email, otp: otpCode });
+
+    if (isDummyOtpEnabled()) {
+      console.log(`[DUMMY OTP] ${type || 'verification'} OTP for ${email}: ${otpCode}`);
+      return res.json({ message: `OTP sent successfully (Dummy OTP: ${otpCode})` });
+    }
 
     // ✅ Logic to send specific email based on type
     if (type === 'profile_edit') {
@@ -60,8 +82,8 @@ const registerUser = async (req, res) => {
   try {
     const { role, title, firstName, lastName, email, password, mobile, gender, station, designation, secretCode, aadhar, otp } = req.body;
 
-    const otpRecord = await Otp.findOne({ email, otp });
-    if (!otpRecord) return res.status(400).json({ message: "Invalid or Expired OTP" });
+    const isOtpValid = await verifyOtpCode(email, otp);
+    if (!isOtpValid) return res.status(400).json({ message: "Invalid or Expired OTP" });
 
     if (role === 'police' && secretCode !== 'POLICE123') return res.status(401).json({ message: "Invalid Police Secret Code" });
     if (role === 'senior' && secretCode !== 'HIGHCOMMAND_2025') return res.status(401).json({ message: "Invalid High Command Code" });
@@ -224,8 +246,8 @@ const logoutUser = async (req, res) => {
 ======================= */
 const resetPassword = async (req, res) => {
   const { email, otp, newPassword } = req.body;
-  const otpRecord = await Otp.findOne({ email, otp });
-  if (!otpRecord) return res.status(400).json({ message: "Invalid OTP" });
+  const isOtpValid = await verifyOtpCode(email, otp);
+  if (!isOtpValid) return res.status(400).json({ message: "Invalid OTP" });
 
   const salt = await bcrypt.genSalt(10);
   const hashedPassword = await bcrypt.hash(newPassword, salt);
@@ -263,8 +285,8 @@ const updateUserProfile = async (req, res) => {
     if (email && email !== user.email) {
        if (!otp) return res.status(400).json({ message: "OTP required to change email" });
        
-       const otpRecord = await Otp.findOne({ email: email, otp: otp });
-       if (!otpRecord) return res.status(400).json({ message: "Invalid OTP for new email" });
+       const isOtpValid = await verifyOtpCode(email, otp);
+       if (!isOtpValid) return res.status(400).json({ message: "Invalid OTP for new email" });
        
        const emailTaken = await User.findOne({ email });
        if (emailTaken) return res.status(400).json({ message: "Email already in use" });

@@ -873,8 +873,8 @@ const SeniorMenu = ({ user, setActiveTab }) => {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 relative z-10">
             {/* Logo Section */}
-            <div className="order-first md:order-last p-2 bg-white/5 rounded-xl border border-white/10 shadow-lg backdrop-blur-sm">
-                <img src="/Chandrapur_Police.png" alt="Logo" className="h-16 w-auto md:h-24 object-contain drop-shadow-2xl" />
+            <div className="order-first md:order-last p-2 bg-white/95 rounded-xl border border-white/20 shadow-lg backdrop-blur-sm">
+                <img src="/Pune_Police.png" alt="Pune Police Logo" className="h-16 w-auto md:h-24 object-contain drop-shadow-md" />
             </div>
             
             {/* Text Section */}

@@ -973,7 +973,7 @@ const FileFIR = ({ onCancel, prefillId }) => {
   const emptyPerson = { fullName: "", guardianName: "", age: "", gender: "", mobile: "", email: "", address: "", idProofType: "Aadhar", idProofNumber: "" };
 
   const [formData, setFormData] = useState({
-    district: "Chandrapur (Maharashtra)",
+    district: "Pune (Maharashtra)",
     policeStation: userInfo.station || "",
     year: new Date().getFullYear().toString(),
     onlineComplaintId: prefillId || "", 

@@ -1609,8 +1609,8 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl transition-all duration-500"></div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 relative z-10">
-            <div className="order-first md:order-last p-2 bg-white/5 rounded-xl border border-white/10 shadow-lg backdrop-blur-sm">
-                <img src="/Chandrapur_Police.png" alt="Logo" className="h-16 w-auto md:h-24 object-contain drop-shadow-2xl" />
+            <div className="order-first md:order-last p-2 bg-white/95 rounded-xl border border-white/20 shadow-lg backdrop-blur-sm">
+                <img src="/Pune_Police.png" alt="Pune Police Logo" className="h-16 w-auto md:h-24 object-contain drop-shadow-md" />
             </div>
             <div className="w-full md:w-auto text-center md:text-left">
                 <h1 className="text-2xl md:text-4xl font-black text-white mb-1 leading-tight tracking-tight">

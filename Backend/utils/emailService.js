@@ -110,7 +110,7 @@ const createRow = (label, value, highlight = false) => `
 const sendBrevoEmail = async (to, subject, htmlContent) => {
     try {
         await axios.post('https://api.brevo.com/v3/smtp/email', {
-            sender: { email: process.env.EMAIL_FROM || "admin@crimetrack.com", name: 'CrimeTrack Police Dept' },
+            sender: { email: process.env.EMAIL_FROM || "crimetracksupport@gmail.com", name: 'CrimeTrack Pune Police' },
             to: [{ email: to }],
             subject: subject,
             htmlContent: htmlContent,
@@ -334,7 +334,8 @@ const sendAdminAlert = async (action, user) => {
     `;
     const body = `A critical security event has been logged in the system registry.`;
 
-    await sendBrevoEmail("sushanttelekune@gmail.com", `System Alert: ${action}`, generateOfficialTemplate({
+    const alertRecipient = process.env.EMAIL_FROM || "crimetracksupport@gmail.com";
+    await sendBrevoEmail(alertRecipient, `System Alert: ${action}`, generateOfficialTemplate({
         title: "SYSTEM ALERT", recipientName: "Administrator", subject: "SECURITY EVENT LOGGED",
         bodyText: body, dataTable: table
     }));

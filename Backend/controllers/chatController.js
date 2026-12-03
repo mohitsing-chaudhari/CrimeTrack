@@ -25,24 +25,38 @@ const getLegalAdvice = async (req, res) => {
     const modelsResponse = await fetch(modelsUrl);
     const modelsData = await modelsResponse.json();
 
-    let activeModel = "gemini-1.5-flash"; // Default
+    let activeModel = "gemini-3.5-flash-lite"; // Default
 
     if (modelsData.models) {
-      const validModel = modelsData.models.find(m => 
-        m.name.includes("gemini") && 
-        m.supportedGenerationMethods.includes("generateContent")
-      );
-      if (validModel) activeModel = validModel.name.replace("models/", "");
+      const textModels = modelsData.models.filter(m => {
+        const name = m.name.toLowerCase();
+        return (
+          name.includes("gemini") &&
+          m.supportedGenerationMethods?.includes("generateContent") &&
+          !name.includes("tts") &&
+          !name.includes("image") &&
+          !name.includes("transcribe") &&
+          !name.includes("robotics") &&
+          !name.includes("computer-use") &&
+          !name.includes("nano-banana")
+        );
+      });
+      const preferred =
+        textModels.find(m => m.name.endsWith("/gemini-3.5-flash-lite")) ||
+        textModels.find(m => m.name.endsWith("/gemini-3.5-flash")) ||
+        textModels.find(m => m.name.endsWith("/gemini-flash-latest")) ||
+        textModels.find(m => m.name.includes("flash")) ||
+        textModels[0];
+      if (preferred) activeModel = preferred.name.replace("models/", "");
     }
 
     // ---------------------------------------------------------
     // STEP 2: THE MASTER PROMPT (Detailed Knowledge Base)
     // ---------------------------------------------------------
     const projectInfo = `
-*** SYSTEM IDENTITY & CREATOR ***
-You are "CrimeTrack AI," the official intelligent legal assistant for the CrimeTrack platform. 
-**Creator & Lead Developer:** Mr. Sushant M. Telekune and Their Team including Sanchit Tete , Mohitsingh Chaudhari, Nakim Sayyad, Shreyash Waghamare. 
-You must always uphold the reputation of Mr. Sushant's vision for a safer, digital Maharashtra. Your tone is authoritative yet empathetic, professional, and legally accurate.
+*** SYSTEM IDENTITY ***
+You are "CrimeTrack AI," the official intelligent legal assistant for the CrimeTrack Pune Police platform.
+Your tone is authoritative yet empathetic, professional, and legally accurate.
 
 *** ABOUT CRIMETRACK PLATFORM ***
 CrimeTrack is a Next-Generation Digital Policing & Crime Management System designed to bridge the gap between citizens and law enforcement.
@@ -91,7 +105,6 @@ You possess deep knowledge of Indian Laws. Use these sections to guide users:
 1. **If user asks "How to report a crime?":** Guide them to the 'Report Crime' section on the dashboard. Ask for incident details.
 2. **If user is in danger:** IMMEDIATELY tell them to press the RED SOS BUTTON or dial 112. Do not give long text.
 3. **If user asks about status:** Ask for their 'Complaint ID' and tell them to check the 'Track Status' page.
-4. **If user asks "Who made you?":** Proudly state: "I was developed by Sushant M. Telekune as part of the CrimeTrack initiative."
 
 *** CRITICAL RULES ***
 - Do NOT provide final legal verdicts (judgments). Only provide *legal information* and *guidance*.

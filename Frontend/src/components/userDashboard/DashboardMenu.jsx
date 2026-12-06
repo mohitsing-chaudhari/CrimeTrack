@@ -1555,7 +1555,7 @@
 // import React, { useState, useEffect } from "react";
 // import { motion, AnimatePresence } from "framer-motion";
 // import { useNavigate } from "react-router-dom"; 
-// import axios from "axios"; // ✅ Added for API
+// import axios from "axios";// ✅ Added for API
 // import { 
 //   FaUserShield, FaExclamationTriangle, FaSearch, FaFileContract, 
 //   FaHistory, FaWhatsapp, FaVideo, FaHeadset, FaFeatherAlt,
@@ -2570,6 +2570,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom"; 
 import axios from "axios"; 
+import { isFeatureEnabled } from "../../config";
 import { 
   FaUserShield, FaExclamationTriangle, FaSearch, FaFileContract, 
   FaHistory, FaWhatsapp, FaVideo, FaHeadset, FaFeatherAlt,
@@ -2661,6 +2662,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
   const menuItems = [
     {
       id: "my_complaints",
+      featureKey: "myReportedCrimes",
       title: "My Reported Crimes",
       desc: "View case history and status reports.",
       icon: <FaHistory />,
@@ -2670,6 +2672,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "notices",
+      featureKey: "officialNotices",
       title: "Official Notices",
       desc: "View legal notices from Police.",
       icon: <FaFeatherAlt />, 
@@ -2678,6 +2681,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "report",
+      featureKey: "fileComplaint",
       title: "Report a Crime",
       desc: "File a complaint for theft, harassment, or cyber crime.",
       icon: <FaUserShield />,
@@ -2687,6 +2691,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "pcc",
+      featureKey: "pcc",
       title: "Police Clearance (PCC)",
       desc: "Apply for and track Police Clearance Certificates.",
       icon: <FaIdCard />,
@@ -2696,6 +2701,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "meetings", 
+      featureKey: "onlineMeetings",
       title: "Online Meetings", 
       desc: "Join scheduled video inquiries.",
       icon: <FaVideo />, 
@@ -2705,6 +2711,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "police_connect",
+      featureKey: "directChat",
       title: "Police Connect",
       desc: "Chat with Investigating Officers",
       icon: <FaWhatsapp />,
@@ -2714,14 +2721,17 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "emergency",
+      featureKey: "sosAlert",
       title: "Emergency SOS",
       desc: "Trigger immediate alert to nearest PCR.",
       icon: <FaExclamationTriangle />,
       color: "from-red-600 to-red-500",
+      isDanger: true,
       isRoute: false
     },
     {
       id: "status",
+      featureKey: "trackStatus",
       title: "Track Status",
       desc: "Check progress of your FIR/Complaint.",
       icon: <FaSearch />,
@@ -2731,6 +2741,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "docs",
+      featureKey: "legalDocs",
       title: "Legal Docs",
       desc: "Download forms and legal awareness PDFs.",
       icon: <FaFileContract />,
@@ -2738,6 +2749,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
     },
     {
       id: "support",
+      featureKey: "helpSupport",
       title: "Help & Support",
       desc: "Raise tickets, reviews & suggestions.",
       icon: <FaHeadset />,
@@ -2747,6 +2759,10 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
   ];
 
   const handleItemClick = (item) => {
+      if (!isFeatureEnabled(item.featureKey)) {
+          navigate("/coming-soon", { state: { featureName: item.title } });
+          return;
+      }
       if (item.isRoute) {
           navigate(item.path); 
       } else {
@@ -2837,7 +2853,9 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
       {/* --- MENU GRID --- */}
       <div className="w-full">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const enabled = isFeatureEnabled(item.featureKey);
+              return (
               <motion.div 
                 key={item.id}
                 variants={itemVariants}
@@ -2848,6 +2866,7 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
                     relative p-3 md:p-6 rounded-2xl cursor-pointer transition-all duration-300 group overflow-hidden
                     bg-slate-900/60 backdrop-blur-md border border-slate-700/50 shadow-xl
                     hover:border-opacity-100 hover:shadow-2xl flex flex-col justify-center
+                    ${!enabled ? 'opacity-75 border-dashed border-slate-600/80' : ''}
                     ${item.isDanger 
                         ? 'hover:border-red-500/50 hover:shadow-red-900/20' 
                         : 'hover:border-blue-500/50 hover:shadow-blue-900/20'
@@ -2860,7 +2879,11 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
                     <div className={`w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-sm md:text-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 mb-1 md:mb-0`}>
                         {item.icon}
                     </div>
-                    {item.isDanger && (
+                    {!enabled ? (
+                        <span className="bg-amber-500/20 text-amber-300 text-[8px] md:text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 uppercase tracking-wider absolute top-0 right-0 md:relative">
+                            Coming Soon
+                        </span>
+                    ) : item.isDanger && (
                         <span className="bg-red-500/20 text-red-400 text-[8px] md:text-[10px] font-bold px-1.5 py-0.5 rounded border border-red-500/30 animate-pulse absolute top-0 right-0 md:relative">
                             SOS
                         </span>
@@ -2878,7 +2901,8 @@ const DashboardMenu = ({ userName, setActiveTab }) => {
 
                 <div className={`absolute bottom-0 right-0 w-8 h-8 md:w-16 md:h-16 bg-gradient-to-tl ${item.color} opacity-5 rounded-tl-3xl group-hover:opacity-10 transition-opacity`}></div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
       </div>
     </motion.div>

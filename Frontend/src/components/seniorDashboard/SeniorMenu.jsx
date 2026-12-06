@@ -730,6 +730,7 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom"; 
+import { isFeatureEnabled } from "../../config";
 import { motion } from "framer-motion";
 import { 
   FaTasks, FaUsersCog, FaGavel, FaMapMarkedAlt, FaHistory, FaWhatsapp, 
@@ -757,6 +758,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
   const menuItems = [
     {
       id: "complaints", 
+      featureKey: "seniorComplaints",
       title: "Review Complaints",
       desc: "Oversee cases and assign officers.",
       icon: <FaTasks />,
@@ -766,6 +768,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "meeting", 
+      featureKey: "onlineMeetings",
       title: "Online Meeting",
       desc: "Video Conference & Reviews",
       icon: <FaLaptop />,
@@ -775,6 +778,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "notices",
+      featureKey: "officialNotices",
       title: "Notices & Circulars",
       desc: "Send official orders/notices.",
       icon: <FaFeatherAlt />, 
@@ -782,6 +786,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "connect", 
+      featureKey: "directChat",
       title: "Police Connect",
       desc: "Direct Chat with Officers",
       icon: <FaWhatsapp />,
@@ -791,6 +796,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "citizen_connect", 
+      featureKey: "directChat",
       title: "Citizen Connect",
       desc: "Public Communication",
       icon: <FaUserFriends />,
@@ -800,6 +806,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "manage_officers", 
+      featureKey: "seniorManageOfficers",
       title: "Manage Officers",
       desc: "Add, Remove or Update Police Staff.",
       icon: <FaUsersCog />,
@@ -807,6 +814,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "fir", 
+      featureKey: "fileFir",
       title: "Approve FIRs",
       desc: "Review pending First Information Reports.",
       icon: <FaGavel />,
@@ -814,6 +822,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "track", 
+      featureKey: "seniorLiveTracking",
       title: "Live Tracking",
       desc: "Monitor Patrol Units via GPS.",
       icon: <FaMapMarkedAlt />,
@@ -823,6 +832,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "history", 
+      featureKey: "criminalHistory",
       title: "Crime Analytics",
       desc: "View crime trends and past records.",
       icon: <FaHistory />,
@@ -831,6 +841,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     // ✅ ADDED: Face Detection Menu Item
     {
       id: "face", 
+      featureKey: "faceDetection",
       title: "Face Detection",
       desc: "AI-powered suspect ID.",
       icon: <FaUserTag />,
@@ -840,6 +851,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
     },
     {
       id: "support",
+      featureKey: "helpSupport",
       title: "Tech Support",
       desc: "System Feedback & Help",
       icon: <FaHeadset />,
@@ -848,6 +860,10 @@ const SeniorMenu = ({ user, setActiveTab }) => {
   ];
 
   const handleItemClick = (item) => {
+      if (!isFeatureEnabled(item.featureKey)) {
+          navigate("/coming-soon", { state: { featureName: item.title } });
+          return;
+      }
       if (item.isRoute) {
           navigate(item.path); 
       } else {
@@ -893,7 +909,9 @@ const SeniorMenu = ({ user, setActiveTab }) => {
       {/* --- MENU GRID (New Glassmorphism UI) --- */}
       <div className="md:flex-1 md:min-h-0">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:h-full">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const enabled = isFeatureEnabled(item.featureKey);
+              return (
               <motion.div 
                 key={item.id}
                 variants={itemVariants}
@@ -905,6 +923,7 @@ const SeniorMenu = ({ user, setActiveTab }) => {
                     bg-slate-900/60 backdrop-blur-md border border-slate-700/50 shadow-xl
                     hover:border-opacity-100 hover:shadow-2xl flex flex-col justify-center
                     hover:border-amber-500/50 hover:shadow-amber-900/20
+                    ${!enabled ? 'opacity-75 border-dashed border-slate-600/80' : ''}
                 `}
               >
                 {/* Gradient Background (Hidden by default, shows on hover) */}
@@ -915,6 +934,11 @@ const SeniorMenu = ({ user, setActiveTab }) => {
                     <div className={`w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-sm md:text-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 mb-1 md:mb-0`}>
                         {item.icon}
                     </div>
+                    {!enabled && (
+                        <span className="bg-amber-500/20 text-amber-300 text-[8px] md:text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 uppercase tracking-wider absolute top-0 right-0 md:relative">
+                            Coming Soon
+                        </span>
+                    )}
                 </div>
                 
                 {/* Text Content */}
@@ -930,7 +954,8 @@ const SeniorMenu = ({ user, setActiveTab }) => {
                 {/* Corner Decoration */}
                 <div className={`absolute bottom-0 right-0 w-8 h-8 md:w-16 md:h-16 bg-gradient-to-tl ${item.color} opacity-5 rounded-tl-3xl group-hover:opacity-10 transition-opacity`}></div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
       </div>
     </motion.div>

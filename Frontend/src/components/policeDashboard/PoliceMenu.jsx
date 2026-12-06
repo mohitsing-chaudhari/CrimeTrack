@@ -1459,6 +1459,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom"; 
+import { isFeatureEnabled } from "../../config";
 import { 
   FaExclamationTriangle, FaFileAlt, FaPenFancy, FaHistory, 
   FaNetworkWired, FaVideo, FaUserTag, FaHeadset, FaFeatherAlt,
@@ -1485,6 +1486,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
   const menuItems = [
     {
       id: "emergency", 
+      featureKey: "sosAlert",
       title: hasNewSOS ? "🚨 SOS ACTIVE!" : "EMERGENCY ALERTS",
       desc: hasNewSOS ? "CLICK IMMEDIATELY" : "Monitor SOS & Distress Signals",
       icon: <FaExclamationTriangle />,
@@ -1495,6 +1497,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "complaints", 
+      featureKey: "policeComplaints",
       title: "VIEW COMPLAINTS",
       desc: "Manage & update case status.",
       icon: <FaFileAlt />,
@@ -1504,6 +1507,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "notices",
+      featureKey: "officialNotices",
       title: "NOTICES & ORDERS",
       desc: "Send official circulars.",
       icon: <FaFeatherAlt />, 
@@ -1512,6 +1516,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "fir", 
+      featureKey: "fileFir",
       title: "FILE FIR / NCR",
       desc: "Official record entry portal.",
       icon: <FaGavel />,
@@ -1522,6 +1527,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     // ✅ NEW: PCC Inbox item added right here
     {
       id: "pcc_inbox", 
+      featureKey: "pcc",
       title: "PCC VERIFICATION",
       desc: "Process Police Clearance requests.",
       icon: <FaIdCard />,
@@ -1530,6 +1536,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "meeting", 
+      featureKey: "onlineMeetings",
       title: "ONLINE MEETING",
       desc: "Video conference & inquiries.",
       icon: <FaLaptop />,
@@ -1539,6 +1546,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "connect", 
+      featureKey: "directChat",
       title: "POLICE CONNECT",
       desc: "Secure department chat.",
       icon: <FaWhatsapp />,
@@ -1548,6 +1556,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "citizen_connect", 
+      featureKey: "directChat",
       title: "CITIZEN CONNECT",
       desc: "Direct public communication.",
       icon: <FaUserFriends />,
@@ -1557,6 +1566,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "history", 
+      featureKey: "criminalHistory",
       title: "CRIMINAL HISTORY",
       desc: "Past records & convicts database.",
       icon: <FaHistory />,
@@ -1564,6 +1574,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "cctv", 
+      featureKey: "surveillance",
       title: "SURVEILLANCE",
       desc: "Live CCTV feed monitoring.",
       icon: <FaVideo />,
@@ -1573,6 +1584,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "face", 
+      featureKey: "faceDetection",
       title: "FACE DETECTION",
       desc: "AI-powered suspect ID.",
       icon: <FaUserTag />,
@@ -1582,6 +1594,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
     },
     {
       id: "support",
+      featureKey: "helpSupport",
       title: "HELP DESK",
       desc: "Report system issues.",
       icon: <FaHeadset />,
@@ -1590,6 +1603,10 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
   ];
 
   const handleItemClick = (item) => {
+      if (!isFeatureEnabled(item.featureKey)) {
+          navigate("/coming-soon", { state: { featureName: item.title } });
+          return;
+      }
       if (item.isRoute) { navigate(item.path); } else { setActiveTab(item.id); }
   };
 
@@ -1628,7 +1645,8 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
       <div className="md:flex-1 md:min-h-0">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:h-full">
             {menuItems.map((item) => {
-              const isBlinking = item.isEmergencyCard && hasNewSOS;
+              const enabled = isFeatureEnabled(item.featureKey);
+              const isBlinking = enabled && item.isEmergencyCard && hasNewSOS;
               return (
               <motion.div 
                 key={item.id}
@@ -1640,6 +1658,7 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
                     relative p-3 md:p-6 rounded-2xl cursor-pointer transition-all duration-300 group overflow-hidden
                     bg-slate-900/60 backdrop-blur-md border border-slate-700/50 shadow-xl
                     hover:border-opacity-100 hover:shadow-2xl flex flex-col justify-center
+                    ${!enabled ? 'opacity-75 border-dashed border-slate-600/80' : ''}
                     ${isBlinking 
                         ? 'bg-red-900/20 border-red-500/80 shadow-[0_0_30px_rgba(220,38,38,0.6)] animate-pulse z-50 order-first ring-2 ring-red-500' 
                         : 'hover:border-purple-500/50 hover:shadow-purple-900/20'
@@ -1652,7 +1671,11 @@ const PoliceMenu = ({ user, setActiveTab, hasNewSOS }) => {
                     <div className={`w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-sm md:text-xl text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 mb-1 md:mb-0`}>
                         {item.icon}
                     </div>
-                    {isBlinking && (
+                    {!enabled ? (
+                        <span className="bg-amber-500/20 text-amber-300 text-[8px] md:text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 uppercase tracking-wider absolute top-0 right-0 md:relative">
+                            Coming Soon
+                        </span>
+                    ) : isBlinking && (
                         <span className="bg-red-500/20 text-red-400 text-[8px] md:text-[10px] font-bold px-1.5 py-0.5 rounded border border-red-500/30 animate-pulse absolute top-0 right-0 md:relative shadow-[0_0_10px_rgba(239,68,68,0.5)]">
                             SOS ACTIVE
                         </span>

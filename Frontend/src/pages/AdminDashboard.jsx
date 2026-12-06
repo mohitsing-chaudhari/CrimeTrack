@@ -1166,6 +1166,7 @@ import {
   FaArrowLeft, FaUsers, FaIdCard, FaGavel, FaBuilding, FaShieldAlt // ✅ ADDED: FaShieldAlt
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { isFeatureEnabled } from "../config";
 
 // ✅ IMPORT COMPONENTS (Removed Logs Import)
 import AdminHelpPanel from "./admin/AdminHelpPanel";
@@ -1173,6 +1174,8 @@ import AdminHomeContent from "./admin/AdminHomeContent";
 
 // --- SUB-MENUS ---
 const AdminMenu = ({ onNavigate }) => {
+  const navigate = useNavigate();
+  const adminEnabled = isFeatureEnabled("adminPanel");
   // ✅ Removed "logs" and "forms" from menuItems
   const menuItems = [
     { id: "data", label: "Data Manipulation", icon: <FaDatabase />, desc: "Manage Users, Stations, Sections", color: "purple" },
@@ -1186,9 +1189,14 @@ const AdminMenu = ({ onNavigate }) => {
         <motion.div 
           key={item.id}
           whileHover={{ scale: 1.03 }}
-          onClick={() => onNavigate(item.id)}
-          className={`p-6 rounded-2xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:border-${item.color}-500 transition-all shadow-lg group`}
+          onClick={() => adminEnabled ? onNavigate(item.id) : navigate("/coming-soon", { state: { featureName: item.label } })}
+          className={`relative p-6 rounded-2xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:border-${item.color}-500 transition-all shadow-lg group ${!adminEnabled ? 'opacity-75 border-dashed' : ''}`}
         >
+          {!adminEnabled && (
+            <span className="absolute top-4 right-4 bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-500/40 uppercase tracking-wider">
+              Coming Soon
+            </span>
+          )}
           <div className={`text-4xl text-${item.color}-400 mb-4 group-hover:scale-110 transition-transform`}>{item.icon}</div>
           <h3 className="text-xl font-bold text-white mb-2">{item.label}</h3>
           <p className="text-sm text-slate-400">{item.desc}</p>

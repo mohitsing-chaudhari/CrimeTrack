@@ -3410,6 +3410,10 @@ import UserChatDashboard from "./pages/UserChatDashboard";
 import DirectChatWindow from "./pages/DirectChatWindow";
 
 import NoticeLayout from "./components/common/NoticeLayout"; 
+import { isFeatureEnabled } from "./config";
+
+const FeatureGate = ({ feature, label, children }) =>
+  isFeatureEnabled(feature) ? children : <ComingSoon featureName={label} />;
 
 const App = () => {
 
@@ -3462,84 +3466,84 @@ const App = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           
-          <Route path="/legal-aid" element={<LegalAid />} />
-          <Route path="/legalaid" element={<LegalAid />} />
+          <Route path="/legal-aid" element={<FeatureGate feature="legalAidChatbot" label="Legal Aid Chatbot"><LegalAid /></FeatureGate>} />
+          <Route path="/legalaid" element={<FeatureGate feature="legalAidChatbot" label="Legal Aid Chatbot"><LegalAid /></FeatureGate>} />
           <Route path="/profile" element={<Profile />} />
           
           {/* --- 🛡️ ADMIN ROUTES --- */}
           <Route path="/admin" element={<AdminDashboard defaultTab="menu" />} />
-          <Route path="/admin/logs" element={<AdminDashboard defaultTab="logs" />} />
-          <Route path="/admin/home_content" element={<AdminDashboard defaultTab="home_content" />} />
-          <Route path="/admin/data" element={<AdminDashboard defaultTab="data" />} />
-          <Route path="/admin/data/users" element={<AdminUserDataMenu />} />
-          <Route path="/admin/data/users/:role" element={<AdminUserList />} />
-          <Route path="/admin/data/users/:role/:id" element={<AdminUserProfile />} />
-          <Route path="/admin/data/designations" element={<ManageDesignations />} />
-          <Route path="/admin/data/sections" element={<ManageSections />} />
-          <Route path="/admin/data/stations" element={<ManageStations />} />
-          <Route path="/admin/data/crimetypes" element={<ManageCrimeTypes />} /> {/* ✅ ADDED: Crime Types Route */}
-          <Route path="/admin/help" element={<AdminDashboard defaultTab="help" />} />
-          <Route path="/admin/forms" element={<AdminDashboard defaultTab="forms" />} />
-          <Route path="/admin/forms/signup" element={<AdminDashboard defaultTab="forms_signup" />} />
-          <Route path="/admin/forms/fir" element={<AdminDashboard defaultTab="forms_fir" />} />
-          <Route path="/admin/forms/ncr" element={<AdminDashboard defaultTab="forms_ncr" />} />
+          <Route path="/admin/logs" element={<FeatureGate feature="adminPanel" label="System Logs"><AdminDashboard defaultTab="logs" /></FeatureGate>} />
+          <Route path="/admin/home_content" element={<FeatureGate feature="adminPanel" label="Home Page Manager"><AdminDashboard defaultTab="home_content" /></FeatureGate>} />
+          <Route path="/admin/data" element={<FeatureGate feature="adminPanel" label="Data Manipulation"><AdminDashboard defaultTab="data" /></FeatureGate>} />
+          <Route path="/admin/data/users" element={<FeatureGate feature="adminPanel" label="User Data"><AdminUserDataMenu /></FeatureGate>} />
+          <Route path="/admin/data/users/:role" element={<FeatureGate feature="adminPanel" label="User Data"><AdminUserList /></FeatureGate>} />
+          <Route path="/admin/data/users/:role/:id" element={<FeatureGate feature="adminPanel" label="User Profile"><AdminUserProfile /></FeatureGate>} />
+          <Route path="/admin/data/designations" element={<FeatureGate feature="adminPanel" label="Designations"><ManageDesignations /></FeatureGate>} />
+          <Route path="/admin/data/sections" element={<FeatureGate feature="adminPanel" label="Legal Sections"><ManageSections /></FeatureGate>} />
+          <Route path="/admin/data/stations" element={<FeatureGate feature="adminPanel" label="Police Stations"><ManageStations /></FeatureGate>} />
+          <Route path="/admin/data/crimetypes" element={<FeatureGate feature="adminPanel" label="Crime Types"><ManageCrimeTypes /></FeatureGate>} /> {/* ✅ ADDED: Crime Types Route */}
+          <Route path="/admin/help" element={<FeatureGate feature="adminPanel" label="Help & Reviews"><AdminDashboard defaultTab="help" /></FeatureGate>} />
+          <Route path="/admin/forms" element={<FeatureGate feature="adminPanel" label="Forms Management"><AdminDashboard defaultTab="forms" /></FeatureGate>} />
+          <Route path="/admin/forms/signup" element={<FeatureGate feature="adminPanel" label="Forms Management"><AdminDashboard defaultTab="forms_signup" /></FeatureGate>} />
+          <Route path="/admin/forms/fir" element={<FeatureGate feature="adminPanel" label="Forms Management"><AdminDashboard defaultTab="forms_fir" /></FeatureGate>} />
+          <Route path="/admin/forms/ncr" element={<FeatureGate feature="adminPanel" label="Forms Management"><AdminDashboard defaultTab="forms_ncr" /></FeatureGate>} />
 
           {/* --- USER ROUTES --- */}
           <Route path="/user" element={<UserDashboard defaultTab="menu" />} />
-          <Route path="/user/report" element={<UserDashboard defaultTab="report" />} />
-          <Route path="/user/track" element={<UserDashboard defaultTab="status" />} />
-          <Route path="/user/history" element={<UserDashboard defaultTab="my_complaints" />} />
-          <Route path="/user/case-file/:id" element={<UserCaseFile />} />
-          <Route path="/user/messages" element={<UserChatDashboard />} />
-          <Route path="/user/meetings" element={<UserDashboard defaultTab="meetings" />} />
-          <Route path="/apply-pcc" element={<PCCDashboard />} /> 
+          <Route path="/user/report" element={<FeatureGate feature="fileComplaint" label="Report a Crime"><UserDashboard defaultTab="report" /></FeatureGate>} />
+          <Route path="/user/track" element={<FeatureGate feature="trackStatus" label="Track Status"><UserDashboard defaultTab="status" /></FeatureGate>} />
+          <Route path="/user/history" element={<FeatureGate feature="myReportedCrimes" label="My Reported Crimes"><UserDashboard defaultTab="my_complaints" /></FeatureGate>} />
+          <Route path="/user/case-file/:id" element={<FeatureGate feature="myReportedCrimes" label="My Reported Crimes"><UserCaseFile /></FeatureGate>} />
+          <Route path="/user/messages" element={<FeatureGate feature="directChat" label="Police Connect"><UserChatDashboard /></FeatureGate>} />
+          <Route path="/user/meetings" element={<FeatureGate feature="onlineMeetings" label="Online Meetings"><UserDashboard defaultTab="meetings" /></FeatureGate>} />
+          <Route path="/apply-pcc" element={<FeatureGate feature="pcc" label="Police Clearance (PCC)"><PCCDashboard /></FeatureGate>} /> 
 
           {/* --- POLICE ROUTES --- */}
           <Route path="/police" element={<PoliceDashboard defaultTab="menu" />} />
-          <Route path="/police/complaints" element={<PoliceDashboard defaultTab="complaints" />} />
-          <Route path="/police/connect" element={<PoliceConnect />} />
-          <Route path="/police/citizen-connect" element={<CitizenConnect />} />
+          <Route path="/police/complaints" element={<FeatureGate feature="policeComplaints" label="View Complaints"><PoliceDashboard defaultTab="complaints" /></FeatureGate>} />
+          <Route path="/police/connect" element={<FeatureGate feature="directChat" label="Police Connect"><PoliceConnect /></FeatureGate>} />
+          <Route path="/police/citizen-connect" element={<FeatureGate feature="directChat" label="Citizen Connect"><CitizenConnect /></FeatureGate>} />
           
           {/* ✅ CASE REVIEW ROUTE */}
-          <Route path="/case-review/:id" element={<CaseReview />} />
+          <Route path="/case-review/:id" element={<FeatureGate feature="policeComplaints" label="Case Review"><CaseReview /></FeatureGate>} />
           
-          <Route path="/file-fir" element={<FileFIR />} />
-          <Route path="/history" element={<PastCrimes />} />
-          <Route path="/suspicious" element={<SuspiciousActivity />} />
+          <Route path="/file-fir" element={<FeatureGate feature="fileFir" label="File FIR / NCR"><FileFIR /></FeatureGate>} />
+          <Route path="/history" element={<FeatureGate feature="criminalHistory" label="Criminal History"><PastCrimes /></FeatureGate>} />
+          <Route path="/suspicious" element={<FeatureGate feature="surveillance" label="Surveillance"><SuspiciousActivity /></FeatureGate>} />
           
-          <Route path="/face-detect/:id?" element={<FaceDetection />} />
-          <Route path="/face-search" element={<FaceSearch />} />
+          <Route path="/face-detect/:id?" element={<FeatureGate feature="faceDetection" label="Face Detection"><FaceDetection /></FeatureGate>} />
+          <Route path="/face-search" element={<FeatureGate feature="faceDetection" label="Face Detection"><FaceSearch /></FeatureGate>} />
           
           {/* ✅ NEW PCC MODULE ROUTES */}
-          <Route path="/aadhaar-search" element={<AadhaarSearch />} />
-          <Route path="/generate-pcc/:id" element={<GeneratePCC />} />
-          <Route path="/police/pcc-verify/:id" element={<VerifyPCC />} /> 
+          <Route path="/aadhaar-search" element={<FeatureGate feature="pcc" label="PCC Verification"><AadhaarSearch /></FeatureGate>} />
+          <Route path="/generate-pcc/:id" element={<FeatureGate feature="pcc" label="PCC Verification"><GeneratePCC /></FeatureGate>} />
+          <Route path="/police/pcc-verify/:id" element={<FeatureGate feature="pcc" label="PCC Verification"><VerifyPCC /></FeatureGate>} /> 
           
-          <Route path="/police/online-meeting" element={<MeetingDashboard />} />
-          <Route path="/police/meeting/citizen" element={<ScheduleMeeting />} />
-          <Route path="/police/meeting/police" element={<ScheduleMeeting />} />
-          <Route path="/police/meeting/list" element={<MeetingList />} />
-          <Route path="/police/live-tracking/:id" element={<LiveTracking />} />
+          <Route path="/police/online-meeting" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><MeetingDashboard /></FeatureGate>} />
+          <Route path="/police/meeting/citizen" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><ScheduleMeeting /></FeatureGate>} />
+          <Route path="/police/meeting/police" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><ScheduleMeeting /></FeatureGate>} />
+          <Route path="/police/meeting/list" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><MeetingList /></FeatureGate>} />
+          <Route path="/police/live-tracking/:id" element={<FeatureGate feature="sosAlert" label="SOS Live Tracking"><LiveTracking /></FeatureGate>} />
 
           {/* --- SENIOR ROUTES --- */}
           <Route path="/senior" element={<SeniorDashboard defaultTab="menu" />} />
-          <Route path="/senior/complaints" element={<SeniorDashboard defaultTab="complaints" />} />
-          <Route path="/senior/case-file/:id" element={<SeniorCaseFile />} />
-          <Route path="/senior/view-complaints" element={<SeniorViewComplaints />} /> 
-          <Route path="/senior/manage-officers" element={<SeniorManageOfficers />} />
-          <Route path="/senior/citizen-connect" element={<CitizenConnect />} />
+          <Route path="/senior/complaints" element={<FeatureGate feature="seniorComplaints" label="Review Complaints"><SeniorDashboard defaultTab="complaints" /></FeatureGate>} />
+          <Route path="/senior/case-file/:id" element={<FeatureGate feature="seniorComplaints" label="Review Complaints"><SeniorCaseFile /></FeatureGate>} />
+          <Route path="/senior/view-complaints" element={<FeatureGate feature="seniorComplaints" label="Review Complaints"><SeniorViewComplaints /></FeatureGate>} /> 
+          <Route path="/senior/manage-officers" element={<FeatureGate feature="seniorManageOfficers" label="Manage Officers"><SeniorManageOfficers /></FeatureGate>} />
+          <Route path="/senior/citizen-connect" element={<FeatureGate feature="directChat" label="Citizen Connect"><CitizenConnect /></FeatureGate>} />
           <Route path="/coming-soon" element={<ComingSoon />} />
-          <Route path="/senior/online-meeting" element={<MeetingDashboard />} />
-          <Route path="/senior/meeting/citizen" element={<ScheduleMeeting />} />
-          <Route path="/senior/meeting/police" element={<ScheduleMeeting />} />
-          <Route path="/senior/meeting/list" element={<MeetingList />} />
+          <Route path="/senior/online-meeting" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><MeetingDashboard /></FeatureGate>} />
+          <Route path="/senior/meeting/citizen" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><ScheduleMeeting /></FeatureGate>} />
+          <Route path="/senior/meeting/police" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><ScheduleMeeting /></FeatureGate>} />
+          <Route path="/senior/meeting/list" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><MeetingList /></FeatureGate>} />
 
           {/* SHARED ROUTES */}
-          <Route path="/official-docs/:section" element={<NoticeLayout />} />
+          <Route path="/official-docs/:section" element={<FeatureGate feature="officialNotices" label="Official Notices"><NoticeLayout /></FeatureGate>} />
           <Route path="/official-docs" element={<Navigate to="/official-docs/inbox" replace />} />
-          <Route path="/meeting/room/:roomName" element={<JitsiRoom />} />
-          <Route path="/chat/:partnerId" element={<DirectChatWindow />} />
-          <Route path="/citizen/chat/:partnerId" element={<DirectChatWindow />} />
+          <Route path="/meeting/room/:roomName" element={<FeatureGate feature="onlineMeetings" label="Online Meeting"><JitsiRoom /></FeatureGate>} />
+          <Route path="/chat/:partnerId" element={<FeatureGate feature="directChat" label="Direct Chat"><DirectChatWindow /></FeatureGate>} />
+          <Route path="/citizen/chat/:partnerId" element={<FeatureGate feature="directChat" label="Direct Chat"><DirectChatWindow /></FeatureGate>} />
           <Route path="/track-location" element={<PoliceDashboard />} />
           <Route path="/contacts" element={<PoliceDashboard />} />
 

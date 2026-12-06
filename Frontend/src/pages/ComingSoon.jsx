@@ -1,10 +1,12 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaClock, FaTools, FaShieldAlt, FaUserSecret } from "react-icons/fa";
 
-const ComingSoon = () => {
+const ComingSoon = ({ featureName: propFeatureName }) => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const featureName = propFeatureName || location.state?.featureName;
 
     const features = [
         { name: "AI Face Detection", icon: <FaUserSecret />, desc: "Automated criminal identification system." },
@@ -38,10 +40,12 @@ const ComingSoon = () => {
                 </div>
 
                 <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tight mt-4">
-                    Our Apologies!
+                    {featureName ? featureName : "Coming Soon!"}
                 </h1>
                 <p className="text-slate-400 text-lg md:text-xl mb-8 leading-relaxed">
-                    We are currently building advanced security modules to serve you better. 
+                    {featureName
+                        ? <>The <span className="text-white font-bold">{featureName}</span> module is currently under development and will be available in an upcoming release. </>
+                        : <>We are currently building advanced security modules to serve you better. </>}
                     This feature is <span className="text-blue-400 font-bold">Coming Soon</span>.
                 </p>
 
